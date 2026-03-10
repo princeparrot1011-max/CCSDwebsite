@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCSD - Closed Circuit System Distribution LLC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&family=Comfortaa:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --pastel-bg: #f5e6ed;
+            --pastel-light: #fdeef5;
+            --pastel-pink: #ff9ec4;
+            --pastel-lavender: #b89fea;
+            --pastel-mint: #9fe8cf;
+            --pastel-peach: #ffb88f;
+            --pastel-blue: #9fd4ea;
+            --pastel-rose: #ff7ba8;
+            --text-dark: #3d2f52;
+            --text-medium: #6d5e7f;
+            --text-light: #9b8aad;
+            --gradient-pastel: linear-gradient(135deg, #ff9ec4 0%, #b89fea 50%, #9fe8cf 100%);
+            --gradient-soft: linear-gradient(135deg, #ffb88f 0%, #ff9ec4 100%);
+            --card-bg: rgba(253, 238, 245, 0.9);
+            --border-pastel: rgba(255, 158, 196, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--pastel-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #f5e6ed 0%, #fdeef5 50%, #efe6f7 100%);
+        }
+
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--gradient-pastel);
+            top: 10%;
+            left: 5%;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--gradient-soft);
+            top: 50%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-blue));
+            bottom: 10%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        #canvas3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        nav {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            background: rgba(253, 238, 245, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--border-pastel);
+            box-shadow: 0 4px 20px rgba(184, 159, 234, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .company-motto {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: var(--gradient-pastel);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--text-medium);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            padding: 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links button::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-pastel);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links button:hover {
+            color: var(--pastel-rose);
+        }
+
+        .nav-links button:hover::after {
+            width: 100%;
+        }
+
+        .language-switcher {
+            padding: 0.6rem 1.5rem !important;
+            background: transparent;
+            border: 2px solid var(--border-pastel);
+            border-radius: 25px;
+            color: var(--text-medium);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .language-switcher:hover {
+            border-color: var(--pastel-rose);
+            color: var(--pastel-rose);
+            background: rgba(255, 158, 196, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .language-switcher::after {
+            display: none !important;
+        }
+
+        .contact-btn {
+            padding: 0.9rem 2.5rem;
+            background: var(--gradient-pastel);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 1rem;
+            box-shadow: 0 6px 25px rgba(255, 158, 196, 0.5);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(255, 158, 196, 0.7);
+        }
+
+        .page-section {
+            min-height: 100vh;
+            width: 100%;
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 3rem;
+            padding-top: 120px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ccsd-large {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(6rem, 14vw, 12rem);
+            font-weight: 900;
+            line-height: 0.85;
+            background: var(--gradient-pastel);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: -5px;
+        }
+
+        .ccsd-expanded {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .ccsd-word {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-medium);
+            text-align: left;
+            transition: all 0.4s ease;
+            padding: 0.8rem;
+            border-left: 3px solid transparent;
+            border-radius: 5px;
+        }
+
+        .ccsd-word:hover {
+            color: var(--pastel-rose);
+            border-left-color: var(--pastel-rose);
+            transform: translateX(15px);
+            background: rgba(255, 158, 196, 0.15);
+        }
+
+        .company-full-name {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.4rem;
+            color: var(--text-medium);
+            margin-bottom: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-tagline {
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            margin-bottom: 3rem;
+            line-height: 2;
+            max-width: 650px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .cta-primary, .cta-secondary {
+            padding: 1.2rem 3rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 35px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            background: none;
+        }
+
+        .cta-primary {
+            background: var(--gradient-pastel);
+            color: white;
+            box-shadow: 0 6px 25px rgba(255, 158, 196, 0.5);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px rgba(255, 158, 196, 0.7);
+        }
+
+        .cta-secondary {
+            color: var(--pastel-rose);
+            border: 3px solid var(--pastel-rose);
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255, 158, 196, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255, 123, 168, 0.4);
+        }
+
+        .content-section {
+            min-height: 100vh;
+            padding: 8rem 3rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-pastel);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-medium);
+            margin-bottom: 5rem;
+            max-width: 750px;
+            font-weight: 500;
+        }
+
+        .back-button {
+            padding: 0.9rem 2.5rem;
+            background: var(--gradient-pastel);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 1rem;
+            box-shadow: 0 6px 25px rgba(255, 158, 196, 0.5);
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 3rem;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(255, 158, 196, 0.7);
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-pastel);
+            border-radius: 25px;
+            padding: 3.5rem;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 30px rgba(184, 159, 234, 0.2);
+            margin-bottom: 3rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #ff9ec4 0%, #b89fea 100%);
+            padding: 4rem 3rem;
+            text-align: center;
+            color: white;
+            margin-top: 5rem;
+        }
+
+        .footer-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        [dir="rtl"] {
+            font-family: 'Cairo', 'Quicksand', sans-serif;
+        }
+
+        [dir="rtl"] .ccsd-large,
+        [dir="rtl"] .section-title {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+        }
+
+        [dir="rtl"] .nav-container {
+            flex-direction: row-reverse;
+        }
+
+        [dir="rtl"] .nav-right {
+            flex-direction: row-reverse;
+        }
+
+        [dir="rtl"] .ccsd-word {
+            text-align: right;
+            border-left: none;
+            border-right: 3px solid transparent;
+        }
+
+        [dir="rtl"] .ccsd-word:hover {
+            border-left: none;
+            border-right-color: var(--pastel-rose);
+            transform: translateX(-15px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero, .content-section {
+                padding: 4rem 2rem;
+            }
+
+            .ccsd-expanded {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            #get-in-touch .content-section > div:first-of-type {
+                grid-template-columns: 1fr !important;
+            }
+
+            #more-details .content-section > div[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <canvas id="canvas3d"></canvas>
+
+    <nav>
+        <div class="nav-container">
+            <div class="company-motto" id="motto">Engineering the Future, Today</div>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><button id="nav-details">More Details</button></li>
+                    <li><button id="nav-about">About Us</button></li>
+                    <li><button class="language-switcher" id="lang-btn">العربية</button></li>
+                </ul>
+                <button class="contact-btn" id="nav-contact">Get in Touch</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="ccsd-large" id="hero-title">CCSD</h1>
+                <div class="ccsd-expanded">
+                    <div class="ccsd-word" id="word1">Closed</div>
+                    <div class="ccsd-word" id="word2">Circuit</div>
+                    <div class="ccsd-word" id="word3">System</div>
+                    <div class="ccsd-word" id="word4">Distribution</div>
+                </div>
+                <p class="company-full-name" id="company-name">LLC - United Arab Emirates</p>
+                <p class="hero-tagline" id="hero-tagline">Engineering Excellence in IT & Telecommunications</p>
+                <p class="hero-description" id="hero-desc">
+                    Leading provider of comprehensive engineering services, specializing in IT infrastructure, telecommunications, and civil infrastructure solutions across the UAE since 2022.
+                </p>
+                <div class="cta-buttons">
+                    <button class="cta-primary" id="cta1">Explore Our Services</button>
+                    <button class="cta-secondary" id="cta2">Company Overview</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MORE DETAILS PAGE -->
+    <div id="more-details" class="page-section">
+        <div class="content-section">
+            <button class="back-button" id="back1">← Back to Home</button>
+            <h2 class="section-title" id="details-title">More Details</h2>
+            <p class="section-subtitle" id="details-sub">Comprehensive IT, Telecom & Civil Infrastructure Solutions</p>
+            
+            <div class="info-card">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.5rem;">Company Introduction</h3>
+                <p style="color: var(--text-medium); line-height: 2; margin-bottom: 1.5rem;">
+                    Greetings from CCSD – LLC. Zawar Riaz, Business Development Manager at Closed Circuit System Distribution (CCSD) L.L.C., presents our comprehensive engineering services portfolio with a focus on establishing collaborative partnerships for current and upcoming projects across the United Arab Emirates.
+                </p>
+                <p style="color: var(--text-medium); line-height: 2; margin-bottom: 1.5rem;">
+                    CCSD operates as a specialized Engineering Services Provider for all types of IT, Telecom, and Civil Infrastructure Solutions. We are actively participating in strategic projects with major organizations including TRANSCO and ADDC, demonstrating our capability to deliver enterprise-grade infrastructure solutions at scale.
+                </p>
+                <p style="color: var(--text-medium); line-height: 2;">
+                    Our expertise extends to the supply and installation of complete IP networking devices including core switches, distribution switches, access switches, routers, servers, and firewalls. We welcome opportunities to participate in RFPs and tender processes to intensify our future cooperation with organizations seeking reliable infrastructure partners.
+                </p>
+            </div>
+
+            <h3 style="font-size: 2.5rem; font-weight: 800; margin: 4rem 0 3rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Core Services Portfolio</h3>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2.5rem; margin-bottom: 4rem;">
+                <div style="background: var(--card-bg); border: 2px solid var(--border-pastel); border-radius: 25px; padding: 3rem; box-shadow: 0 8px 30px rgba(184, 159, 234, 0.2);">
+                    <h4 style="font-size: 1.7rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.2rem;">Networking Infrastructure</h4>
+                    <p style="color: var(--text-medium); line-height: 1.9;">Complete IP networking solutions including core switches, distribution switches, access switches, routers, servers, and enterprise-grade firewalls. We design, implement, and maintain robust network infrastructures that support business-critical operations.</p>
+                </div>
+
+                <div style="background: var(--card-bg); border: 2px solid var(--border-pastel); border-radius: 25px; padding: 3rem; box-shadow: 0 8px 30px rgba(184, 159, 234, 0.2);">
+                    <h4 style="font-size: 1.7rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.2rem;">CCTV & Security Solutions</h4>
+                    <p style="color: var(--text-medium); line-height: 1.9;">Advanced surveillance systems with high-definition cameras, intelligent video analytics, and integrated access control. Our security solutions provide comprehensive monitoring and protection for facilities of all sizes.</p>
+                </div>
+
+                <div style="background: var(--card-bg); border: 2px solid var(--border-pastel); border-radius: 25px; padding: 3rem; box-shadow: 0 8px 30px rgba(184, 159, 234, 0.2);">
+                    <h4 style="font-size: 1.7rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.2rem;">Home Server Installation</h4>
+                    <p style="color: var(--text-medium); line-height: 1.9;">Professional home server deployment services including hardware selection, software configuration, network integration, and ongoing support. We enable secure remote access, automated backups, and centralized data management.</p>
+                </div>
+
+                <div style="background: var(--card-bg); border: 2px solid var(--border-pastel); border-radius: 25px; padding: 3rem; box-shadow: 0 8px 30px rgba(184, 159, 234, 0.2);">
+                    <h4 style="font-size: 1.7rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.2rem;">Fiber Optic Cabling</h4>
+                    <p style="color: var(--text-medium); line-height: 1.9;">Expert design, supply, and services for Fiber Optic Cables (FOC) with comprehensive site surveys and precision engineering. Our fiber optic solutions deliver ultra-high-speed connectivity for data centers and telecommunications infrastructure.</p>
+                </div>
+
+                <div style="background: var(--card-bg); border: 2px solid var(--border-pastel); border-radius: 25px; padding: 3rem; box-shadow: 0 8px 30px rgba(184, 159, 234, 0.2);">
+                    <h4 style="font-size: 1.7rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.2rem;">Data Center Infrastructure</h4>
+                    <p style="color: var(--text-medium); line-height: 1.9;">Complete data center solutions including structured cabling, power distribution, cooling systems, cabinet and rack installations, UPS and ATS power solutions. We build resilient, scalable data center environments.</p>
+                </div>
+
+                <div style="background: var(--card-bg); border: 2px solid var(--border-pastel); border-radius: 25px; padding: 3rem; box-shadow: 0 8px 30px rgba(184, 159, 234, 0.2);">
+                    <h4 style="font-size: 1.7rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.2rem;">Structured Cabling Solutions</h4>
+                    <p style="color: var(--text-medium); line-height: 1.9;">Internal and external structured cabling installations using fiber optics and UTP cables. We deliver organized, scalable cabling infrastructures that support current networking needs while providing flexibility for future expansion.</p>
+                </div>
+
+                <div style="background: var(--card-bg); border: 2px solid var(--border-pastel); border-radius: 25px; padding: 3rem; box-shadow: 0 8px 30px rgba(184, 159, 234, 0.2);">
+                    <h4 style="font-size: 1.7rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.2rem;">Gate Barrier Systems</h4>
+                    <p style="color: var(--text-medium); line-height: 1.9;">Automated gate barrier solutions for controlled access to parking facilities, residential communities, and commercial properties. Our systems integrate with access control platforms for seamless vehicle management.</p>
+                </div>
+
+                <div style="background: var(--card-bg); border: 2px solid var(--border-pastel); border-radius: 25px; padding: 3rem; box-shadow: 0 8px 30px rgba(184, 159, 234, 0.2);">
+                    <h4 style="font-size: 1.7rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.2rem;">Access Control Systems</h4>
+                    <p style="color: var(--text-medium); line-height: 1.9;">Sophisticated access control and security systems including biometric readers, smart card management, and employee time management solutions. We implement multi-layer security architectures that protect assets.</p>
+                </div>
+            </div>
+
+            <h3 style="font-size: 2.5rem; font-weight: 800; margin: 4rem 0 3rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Additional IT & Telecom Services</h3>
+
+            <div class="info-card">
+                <h4 style="font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Industry 4.0 Solutions</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Data-Driven Platforms For Industry 4.0
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Artificial Intelligence (AI) Integration
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Industrial Internet of Things (IIoT) Systems
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Cyber-Physical Systems Development
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h4 style="font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Telecommunications Infrastructure</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Telecom & Civil Infrastructure Works (Etisalat / Du Telecom / TRANSCO)
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Telecom IP Networking & Related Solutions
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Design, Supply, & Services for FOC, LV & MV Cabling
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Expertise in Site Survey & Engineering
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h4 style="font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Network Equipment & Devices</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Active & Passive Networking Devices
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Servers, Routers, and Switches Solutions (Remote Office Solutions)
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Cabinet/Racks
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        UPS and ATS Solutions
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h4 style="font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">WiFi & Connectivity Solutions</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        WIFI / Internet Devices & Solutions
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Enterprise WiFi Network Design & Deployment
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Network Coverage Optimization
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h4 style="font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Smart Systems & Automation</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Smart Car Parking System & Control System
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Employee Time Management System
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Smart-card Management System
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Smart Home Systems
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h4 style="font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Audio, Video & Display Systems</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Audio & Video Systems
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        CABD/SMATV Systems
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Big LED & Video Wall Solutions (Indoor & Outdoor)
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Public Address Systems
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Intercom Systems
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT US PAGE -->
+    <div id="about-us" class="page-section">
+        <div class="content-section">
+            <button class="back-button" id="back2">← Back to Home</button>
+            <h2 class="section-title" id="about-title">About Us</h2>
+            <p class="section-subtitle" id="about-sub">Building the future of IT and telecommunications infrastructure</p>
+            
+            <div class="info-card">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Company Overview</h3>
+                <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">CCSD - Closed Circuit System Distribution LLC</h4>
+                <p style="color: var(--text-medium); line-height: 2; margin-bottom: 1.5rem;">
+                    CCSD operates as a specialized Engineering Services Provider with deep expertise in IT, telecommunications, and civil infrastructure solutions. Since our establishment in 2022, we have been officially operating in the United Arab Emirates, delivering comprehensive infrastructure projects that power businesses, communities, and critical infrastructure across the nation.
+                </p>
+                <p style="color: var(--text-medium); line-height: 2;">
+                    Our engineering team combines technical expertise with practical experience to deliver solutions that consistently meet and exceed the highest industry standards. We take pride in our ability to handle complex infrastructure projects from initial concept and design through final implementation and ongoing support.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Established</h3>
+                <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">2022 - United Arab Emirates</h4>
+                <p style="color: var(--text-medium); line-height: 2;">
+                    Since officially beginning operations in 2022, CCSD has rapidly established itself as a trusted partner for organizations requiring reliable, scalable infrastructure solutions. Our commitment to engineering excellence and customer satisfaction has enabled us to build strong relationships with major UAE organizations and participate in significant infrastructure development projects.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Our Mission</h3>
+                <p style="color: var(--text-medium); line-height: 2;">
+                    To deliver world-class engineering services that empower organizations with robust, future-ready IT and telecommunications infrastructure. We strive to be the partner of choice for clients seeking innovative solutions, technical excellence, and unwavering commitment to project success.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Core Values</h3>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        <strong>Engineering Excellence:</strong> Delivering technical solutions that meet the highest industry standards
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        <strong>Customer Focus:</strong> Understanding and exceeding client expectations in every project
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        <strong>Innovation:</strong> Embracing new technologies and methodologies to deliver cutting-edge solutions
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        <strong>Reliability:</strong> Building infrastructure that organizations can depend on for critical operations
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        <strong>Partnership:</strong> Collaborating closely with clients as a trusted advisor and long-term partner
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        <strong>Quality Assurance:</strong> Maintaining rigorous standards throughout the project lifecycle
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Strategic Partnerships</h3>
+                <p style="color: var(--text-medium); line-height: 2; margin-bottom: 1.5rem;">
+                    CCSD has developed strategic partnerships with leading organizations across the UAE:
+                </p>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        TRANSCO (Abu Dhabi Transmission & Despatch Company)
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        ADDC (Al Ain Distribution Company)
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Etisalat - Leading telecommunications provider
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Du Telecom - Major telecommunications operator
+                    </li>
+                </ul>
+                <p style="color: var(--text-medium); line-height: 2; margin-top: 1.5rem;">
+                    These partnerships enable us to deliver infrastructure projects that integrate seamlessly with existing systems and meet the stringent requirements of critical infrastructure operators.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Service Coverage</h3>
+                <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">All Regions of the United Arab Emirates</h4>
+                <p style="color: var(--text-medium); line-height: 2;">
+                    Our engineering teams provide comprehensive coverage across all emirates, ensuring that clients throughout the UAE have access to our full range of IT, telecommunications, and civil infrastructure services. Whether you're in Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, or Fujairah, CCSD delivers the same high standards of service and technical excellence.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Why Choose CCSD</h3>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Proven track record with major UAE infrastructure projects and organizations
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Comprehensive service portfolio covering IT, telecom, and civil infrastructure
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Experienced engineering team with deep technical expertise
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Turnkey solutions from design through installation and ongoing support
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Commitment to quality, reliability, and customer satisfaction
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; border-bottom: 2px solid rgba(184, 159, 234, 0.25); color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Nationwide service coverage across all UAE emirates
+                    </li>
+                    <li style="padding: 0.8rem 0 0.8rem 2rem; color: var(--text-medium); position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--pastel-rose);">◆</span>
+                        Strong partnerships with leading technology and infrastructure providers
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- GET IN TOUCH PAGE -->
+    <div id="get-in-touch" class="page-section">
+        <div class="content-section">
+            <button class="back-button" id="back3">← Back to Home</button>
+            <h2 class="section-title" id="contact-title">Get in Touch</h2>
+            <p class="section-subtitle" id="contact-sub">Connect with our team for project inquiries and collaboration opportunities</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 4rem;">
+                <div class="info-card" style="text-align: center;">
+                    <h3 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Zawar Riaz</h3>
+                    <p style="color: var(--text-medium); font-size: 1.2rem; margin-bottom: 2.5rem; font-weight: 600;">Project Manager / Business Development Manager</p>
+                    
+                    <div style="text-align: left; margin-bottom: 3rem;">
+                        <h4 style="font-size: 0.9rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 1.5px; margin-bottom: 0.8rem; text-transform: uppercase; font-weight: 700;">Mobile (WhatsApp)</h4>
+                        <p style="font-size: 1.3rem; color: var(--text-dark); font-weight: 600; font-family: 'Poppins', sans-serif;">
+                            <a href="tel:+971567368904" style="color: var(--text-dark); text-decoration: none;">+971-56-7368904</a>
+                        </p>
+                    </div>
+                    
+                    <div style="text-align: left;">
+                        <h4 style="font-size: 0.9rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 1.5px; margin-bottom: 0.8rem; text-transform: uppercase; font-weight: 700;">Email Addresses</h4>
+                        <p style="font-size: 1.3rem; color: var(--text-dark); font-weight: 600; font-family: 'Poppins', sans-serif;">
+                            <a href="mailto:zawar@ccsd.ae" style="color: var(--text-dark); text-decoration: none;">zawar@ccsd.ae</a><br>
+                            <a href="mailto:techdist6@gmail.com" style="color: var(--text-dark); text-decoration: none;">techdist6@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div style="margin-bottom: 3rem;">
+                        <h4 style="font-size: 0.9rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 1.5px; margin-bottom: 0.8rem; text-transform: uppercase; font-weight: 700;">Office Location</h4>
+                        <p style="font-size: 1.3rem; color: var(--text-dark); font-weight: 600; font-family: 'Poppins', sans-serif;">Musaffah, Abu Dhabi, UAE</p>
+                    </div>
+
+                    <div style="margin-bottom: 3rem;">
+                        <h4 style="font-size: 0.9rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 1.5px; margin-bottom: 0.8rem; text-transform: uppercase; font-weight: 700;">Service Areas</h4>
+                        <p style="font-size: 1.3rem; color: var(--text-dark); font-weight: 600; font-family: 'Poppins', sans-serif;">All Emirates - United Arab Emirates</p>
+                    </div>
+
+                    <div style="margin-bottom: 3rem;">
+                        <h4 style="font-size: 0.9rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 1.5px; margin-bottom: 0.8rem; text-transform: uppercase; font-weight: 700;">Business Inquiries</h4>
+                        <p style="font-size: 1.3rem; color: var(--text-dark); font-weight: 600; font-family: 'Poppins', sans-serif;">RFPs, Project Collaborations, Engineering Consultations</p>
+                    </div>
+
+                    <div>
+                        <h4 style="font-size: 0.9rem; background: var(--gradient-pastel); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 1.5px; margin-bottom: 0.8rem; text-transform: uppercase; font-weight: 700;">Strategic Partnerships</h4>
+                        <p style="font-size: 1.3rem; color: var(--text-dark); font-weight: 600; font-family: 'Poppins', sans-serif;">TRANSCO, ADDC, Etisalat, Du Telecom</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">How We Can Help</h3>
+                <p style="color: var(--text-medium); line-height: 2; margin-bottom: 1.5rem;">
+                    We welcome inquiries for RFPs, project collaborations, and engineering consultations. Our team is ready to provide comprehensive solutions for your IT and telecommunications infrastructure needs. Whether you're planning a new data center, upgrading your network infrastructure, or implementing smart building systems, CCSD has the expertise and experience to deliver exceptional results.
+                </p>
+                <p style="color: var(--text-medium); line-height: 2;">
+                    Contact us today to discuss your project requirements. Our engineering team will work closely with you to understand your needs, provide expert recommendations, and develop a customized solution that meets your technical requirements and budget constraints.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Request for Proposal (RFP) Participation</h3>
+                <p style="color: var(--text-medium); line-height: 2; margin-bottom: 1.5rem;">
+                    CCSD actively participates in RFP processes and tender opportunities throughout the UAE. If you have current or upcoming projects requiring IT, telecommunications, or civil infrastructure services, we welcome the opportunity to submit a comprehensive proposal. Our responses are backed by detailed technical documentation, competitive pricing, and a proven track record of successful project delivery.
+                </p>
+                <p style="color: var(--text-medium); line-height: 2;">
+                    Please share RFP documents and project specifications with us at <a href="mailto:zawar@ccsd.ae" style="color: var(--pastel-rose); text-decoration: underline;">zawar@ccsd.ae</a> to initiate the proposal process.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-text" id="footer1">© 2022-2024 CCSD - Closed Circuit System Distribution LLC. All rights reserved.</p>
+        <p class="footer-text" id="footer2" style="margin-top: 1.5rem;">Engineering Excellence in IT & Telecommunications Infrastructure</p>
+    </footer>
+
+    <script>
+        // Language state
+        let currentLang = 'en';
+
+        // Translations
+        const trans = {
+            en: {
+                motto: "Engineering the Future, Today",
+                navDetails: "More Details",
+                navAbout: "About Us",
+                navContact: "Get in Touch",
+                heroTitle: "CCSD",
+                word1: "Closed",
+                word2: "Circuit",
+                word3: "System",
+                word4: "Distribution",
+                companyName: "LLC - United Arab Emirates",
+                heroTagline: "Engineering Excellence in IT & Telecommunications",
+                heroDesc: "Leading provider of comprehensive engineering services, specializing in IT infrastructure, telecommunications, and civil infrastructure solutions across the UAE since 2022.",
+                cta1: "Explore Our Services",
+                cta2: "Company Overview",
+                back: "← Back to Home",
+                detailsTitle: "More Details",
+                detailsSub: "Comprehensive IT, Telecom & Civil Infrastructure Solutions",
+                aboutTitle: "About Us",
+                aboutSub: "Building the future of IT and telecommunications infrastructure",
+                contactTitle: "Get in Touch",
+                contactSub: "Connect with our team for project inquiries and collaboration opportunities",
+                footer1: "© 2022-2024 CCSD - Closed Circuit System Distribution LLC. All rights reserved.",
+                footer2: "Engineering Excellence in IT & Telecommunications Infrastructure"
+            },
+            ar: {
+                motto: "هندسة المستقبل، اليوم",
+                navDetails: "المزيد من التفاصيل",
+                navAbout: "من نحن",
+                navContact: "تواصل معنا",
+                heroTitle: "CCSD",
+                word1: "مغلق",
+                word2: "دائرة",
+                word3: "نظام",
+                word4: "توزيع",
+                companyName: "ذ.م.م - الإمارات العربية المتحدة",
+                heroTagline: "التميز الهندسي في تكنولوجيا المعلومات والاتصالات",
+                heroDesc: "مزود رائد للخدمات الهندسية الشاملة، متخصص في البنية التحتية لتكنولوجيا المعلومات والاتصالات في جميع أنحاء الإمارات منذ عام 2022.",
+                cta1: "استكشف خدماتنا",
+                cta2: "نظرة عامة على الشركة",
+                back: "→ العودة إلى الصفحة الرئيسية",
+                detailsTitle: "المزيد من التفاصيل",
+                detailsSub: "حلول شاملة لتكنولوجيا المعلومات والاتصالات والبنية التحتية المدنية",
+                aboutTitle: "من نحن",
+                aboutSub: "بناء مستقبل البنية التحتية لتكنولوجيا المعلومات والاتصالات",
+                contactTitle: "تواصل معنا",
+                contactSub: "تواصل مع فريقنا للاستفسارات عن المشاريع وفرص التعاون",
+                footer1: "© 2022-2024 CCSD - شركة توزيع النظام الدائري المغلق ذ.م.م. جميع الحقوق محفوظة.",
+                footer2: "التميز الهندسي في البنية التحتية لتكنولوجيا المعلومات والاتصالات"
+            }
+        };
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            const page = document.getElementById(pageId);
+            if (page) {
+                page.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Apply translations
+        function applyTrans(lang) {
+            const t = trans[lang];
+            document.getElementById('motto').textContent = t.motto;
+            document.getElementById('nav-details').textContent = t.navDetails;
+            document.getElementById('nav-about').textContent = t.navAbout;
+            document.getElementById('nav-contact').textContent = t.navContact;
+            document.getElementById('hero-title').textContent = t.heroTitle;
+            document.getElementById('word1').textContent = t.word1;
+            document.getElementById('word2').textContent = t.word2;
+            document.getElementById('word3').textContent = t.word3;
+            document.getElementById('word4').textContent = t.word4;
+            document.getElementById('company-name').textContent = t.companyName;
+            document.getElementById('hero-tagline').textContent = t.heroTagline;
+            document.getElementById('hero-desc').textContent = t.heroDesc;
+            document.getElementById('cta1').textContent = t.cta1;
+            document.getElementById('cta2').textContent = t.cta2;
+            document.getElementById('back1').textContent = t.back;
+            document.getElementById('back2').textContent = t.back;
+            document.getElementById('back3').textContent = t.back;
+            document.getElementById('details-title').textContent = t.detailsTitle;
+            document.getElementById('details-sub').textContent = t.detailsSub;
+            document.getElementById('about-title').textContent = t.aboutTitle;
+            document.getElementById('about-sub').textContent = t.aboutSub;
+            document.getElementById('contact-title').textContent = t.contactTitle;
+            document.getElementById('contact-sub').textContent = t.contactSub;
+            document.getElementById('footer1').textContent = t.footer1;
+            document.getElementById('footer2').textContent = t.footer2;
+        }
+
+        // Language toggle
+        function toggleLang() {
+            if (currentLang === 'en') {
+                currentLang = 'ar';
+                document.getElementById('lang-btn').textContent = 'English';
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+                applyTrans('ar');
+            } else {
+                currentLang = 'en';
+                document.getElementById('lang-btn').textContent = 'العربية';
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', 'en');
+                applyTrans('en');
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('nav-details').addEventListener('click', () => showPage('more-details'));
+            document.getElementById('nav-about').addEventListener('click', () => showPage('about-us'));
+            document.getElementById('nav-contact').addEventListener('click', () => showPage('get-in-touch'));
+            document.getElementById('cta1').addEventListener('click', () => showPage('more-details'));
+            document.getElementById('cta2').addEventListener('click', () => showPage('about-us'));
+            document.getElementById('back1').addEventListener('click', () => showPage('home-page'));
+            document.getElementById('back2').addEventListener('click', () => showPage('home-page'));
+            document.getElementById('back3').addEventListener('click', () => showPage('home-page'));
+            document.getElementById('lang-btn').addEventListener('click', toggleLang);
+        });
+
+        // 3D Scene
+        const canvas = document.getElementById('canvas3d');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.position.z = 30;
+
+        const colors = {
+            pink: 0xff9ec4,
+            lavender: 0xb89fea,
+            mint: 0x9fe8cf,
+            peach: 0xffb88f,
+            blue: 0x9fd4ea
+        };
+
+        const meshes = [];
+
+        const torus = new THREE.Mesh(
+            new THREE.TorusGeometry(3, 0.4, 16, 100),
+            new THREE.MeshPhongMaterial({ 
+                color: colors.pink, 
+                emissive: colors.pink, 
+                emissiveIntensity: 0.25,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.85
+            })
+        );
+        torus.position.set(15, 5, 0);
+        scene.add(torus);
+        meshes.push({ mesh: torus, speed: 0.002 });
+
+        const box = new THREE.Mesh(
+            new THREE.BoxGeometry(4, 2, 4),
+            new THREE.MeshPhongMaterial({ 
+                color: colors.lavender, 
+                emissive: colors.lavender, 
+                emissiveIntensity: 0.2,
+                transparent: true,
+                opacity: 0.9
+            })
+        );
+        box.position.set(-15, -5, -5);
+        scene.add(box);
+        meshes.push({ mesh: box, speed: 0.0015 });
+
+        const ico = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(2, 0),
+            new THREE.MeshPhongMaterial({ 
+                color: colors.peach, 
+                emissive: colors.peach, 
+                emissiveIntensity: 0.25,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.85
+            })
+        );
+        ico.position.set(10, -8, -10);
+        scene.add(ico);
+        meshes.push({ mesh: ico, speed: 0.003 });
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+        const light1 = new THREE.PointLight(colors.pink, 0.9, 100);
+        light1.position.set(10, 10, 10);
+        scene.add(light1);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            meshes.forEach(({ mesh, speed }) => {
+                mesh.rotation.x += speed;
+                mesh.rotation.y += speed;
+            });
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
